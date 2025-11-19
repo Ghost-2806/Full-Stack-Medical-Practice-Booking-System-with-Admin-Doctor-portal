@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+  font-family: Outfit;
+}
+.active hr {
+  @apply block 
+}
+
+::-webkit-scrollbar {
+  @apply hidden;
+}
+
+/* Primary color utilities for green theme */
+.text-primary {
+  color: #10B981;
+}
+
+.bg-primary {
+  background-color: #10B981;
+}
+
+.border-primary {
+  border-color: #10B981;
+}
+
+.hover\:bg-primary:hover {
+  background-color: #10B981;
+}
+
+.group:hover .group-hover\:text-primary {
+  color: #10B981;
+}
+
+.group:hover .group-hover\:bg-primary {
+  background-color: #10B981;
+}
+
+/* Phone preview improvements: safe-area and realistic handset width */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* Always respect device safe areas (values are 0 on non-notch browsers) */
+#root {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;             /* ensure content can scroll instead of clipping */
+  -webkit-overflow-scrolling: touch; /* smooth inertial scrolling on mobile */
+}
+
+/* On narrow screens (typical phones), center content and cap width to a realistic viewport */
+@media (max-width: 480px) {
+  html { font-size: 14px; }     /* scale down rem-based typography for small viewports */
+  body {
+    display: flex;
+    justify-content: center;
+    background: #0b0b0b00; /* transparent background to blend with simulator frames */
+    min-height: 100dvh;
+  }
+  #root {
+    width: 100%;
+    max-width: 393px; /* iPhone 14 Pro logical width */
+  }
+
+  /* Gentle responsive typography and spacing tweaks */
+  h1, h2 { line-height: 1.2; }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  p { font-size: 0.95rem; }
+
+  /* Ensure media scales to container */
+  img, svg, video { max-width: 100%; height: auto; display: block; }
+
+  /* Common wrapper padding to avoid edge clipping */
+  .section, .container, .wrapper { padding-left: 1rem; padding-right: 1rem; }
+}

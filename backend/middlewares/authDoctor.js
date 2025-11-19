@@ -1,0 +1,26 @@
+import jwt from 'jsonwebtoken'
+
+// doctor authentication middleware
+const authDoctor = async (req, res, next) => {
+    const { dtoken } = req.headers
+    if (!dtoken) {
+        return res.json({ success: false, message: 'Not Authorized Login Again' })
+    }
+    try {
+        const token_decode = jwt.verify(dtoken, process.env.JWT_SECRET)
+        
+        // Initialize req.body if it doesn't exist (for GET requests)
+        if (!req.body) {
+            req.body = {}
+        }
+        
+        req.body.docId = token_decode.id
+        req.docId = token_decode.id  // Also add to req directly for GET requests
+        next()
+    } catch (error) {
+        console.log(error)
+        res.json({ success: false, message: error.message })
+    }
+}
+
+export default authDoctor
